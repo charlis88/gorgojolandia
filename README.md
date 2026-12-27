@@ -30,6 +30,7 @@ Juego de navegador en primera persona, realista, ambientado en Caracas. Hecho pa
 Parte de los modelos y sonidos está en dos paquetes `.bin` alojados fuera de GitHub:
 
 - Nivel 1, constante `EXTRA` en `juego.js`: https://d2ol7oe51mr4n9.cloudfront.net/user_31dJcK209Aiw18XJiABnIkp44YJ/761c3c44-b6a2-4aa5-a0d1-595d294ccbc5.bin
+- La canción del jefe es `snd/mortadelo.mp3` y sí está en el repositorio (el `cancion.mp3` del paquete ya no se usa).
 - Nivel 2, constante `PACK` en `jefe.js`: https://d2ol7oe51mr4n9.cloudfront.net/user_31dJcK209Aiw18XJiABnIkp44YJ/571a5882-a5c3-4bc4-bc01-1f9112f477d2.bin
 
 `herramientas/paquete.py` los abre y los vuelve a armar. Para cambiar un modelo o un sonido: bajar el paquete, abrirlo, cambiar el archivo, armarlo otra vez, guardarlo en el repositorio (por ejemplo `jefe.bin`) y poner `'jefe.bin'` en la constante. El paquete pesa unos 6 MB, así que cabe en GitHub.
@@ -44,8 +45,9 @@ El paquete del nivel 2 trae: `mortadelo.glb`, `puno.glb`, las texturas `pared`, 
 | Fuerza de mangos, piedras y botellas | `ARM` (`d` = daño, `b` = cuánto afloja la boina) |
 | Fuerza de puño y patada | `BASE` |
 | Letra que sale en pantalla | `LET` (segundo en que aparece, texto) |
-| Segundo en que empieza la nota final | `NOTA` (tiene que coincidir con `cancion.mp3`) |
+| Segundo en que empieza la nota final | `NOTA`, y cuánto dura (`LARGO`); tienen que coincidir con `snd/mortadelo.mp3` |
 | Tamaño y fuerza de la onda | funciones `onda` y `mueveOndas` |
+| Aros que salen de la boca en la nota | funciones `aros` y `mueveAros` |
 | Qué hace el jefe y cuándo | funciones `irA` y `piensa` |
 | Pasillo, columnas, luces, objetos | funciones `mundo` y `luces` |
 | Posición de la boina y de la verruga | `BOI` y `VER` |
