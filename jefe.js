@@ -7,15 +7,15 @@ const _a=V(),_b=V(),_u=V(),_w=V(),_d=V(),q1=new T.Quaternion(),q2=new T.Quaterni
 
 // ---------- pantalla
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:TEST});
-ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.25;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
+ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.1;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(62,1,.03,400);cam.rotation.order='YXZ';sc.add(cam);
 let fov0=60;
 function tam(){const w=innerWidth,h=innerHeight;ren.setPixelRatio(TEST?1:Math.min(devicePixelRatio,1.6));ren.setSize(w,h,false);cam.aspect=w/h;fov0=w<h?70:58;cam.fov=fov0;cam.updateProjectionMatrix();$('bugs').width=w;$('bugs').height=h}
 addEventListener('resize',tam);tam();
 sc.background=new T.Color(0x05070b);sc.fog=new T.FogExp2(0x07090d,.052);
-const hemi=new T.HemisphereLight(0x5c76a8,0x2a1a10,.34);sc.add(hemi);
+const hemi=new T.HemisphereLight(0x5c76a8,0x1c120c,.2);sc.add(hemi);
 // linterna del jugador: mantiene la cara del jefe siempre visible
-const lin=new T.SpotLight(0xfff0d8,95,26,.62,.75,1.75);lin.castShadow=true;lin.shadow.mapSize.set(1024,1024);lin.shadow.camera.near=.4;lin.shadow.camera.far=24;lin.shadow.bias=-.0006;lin.shadow.normalBias=.03;sc.add(lin,lin.target);
+const lin=new T.SpotLight(0xffeed6,7,30,.5,.85,1);lin.castShadow=true;lin.shadow.mapSize.set(1024,1024);lin.shadow.camera.near=.4;lin.shadow.camera.far=24;lin.shadow.bias=-.0006;lin.shadow.normalBias=.03;sc.add(lin,lin.target);
 const luna=new T.DirectionalLight(0x9fb8ff,0);luna.position.set(-14,22,-10);sc.add(luna,luna.target);
 const pl=[0,1,2].map(()=>{const l=new T.PointLight(0xffb566,0,11,1.7);sc.add(l);return l});
 const brasa=new T.PointLight(0xff5a1c,0,7,1.8);sc.add(brasa);
@@ -91,7 +91,7 @@ async function mundo(){
  // piso mojado, y afuera la ladera
  const mf=new T.MeshStandardMaterial({map:ts.clone(),bumpMap:ts,bumpScale:2.5,roughness:.42,metalness:.05,color:0x9a948c});mf.map.repeat.set(2.2,18);mf.bumpMap=mf.map;const ps=new T.Mesh(new T.PlaneGeometry(AN*2+.4,PA*NP),mf);ps.rotation.x=-Math.PI/2;ps.position.set(0,0,(Z0+Z1)/2);ps.receiveShadow=true;sc.add(ps);
  const ti=new T.Mesh(new T.PlaneGeometry(17,PA*NP+14),new T.MeshStandardMaterial({color:0x3a3129,roughness:1}));ti.rotation.x=-Math.PI/2;ti.position.set(0,-.02,(Z0+Z1)/2);ti.receiveShadow=true;sc.add(ti);
- for(let i=0;i<9;i++){const c=new T.Mesh(new T.CircleGeometry(R(.35,.8),24),new T.MeshStandardMaterial({color:0x0c0d10,roughness:.04,metalness:.4,transparent:true,opacity:.72}));c.scale.set(1,R(.5,1.1),1);c.rotation.x=-Math.PI/2;c.position.set(R(-1.6,1.6),.004+i*.0004,R(Z1+2,Z0-2));c.receiveShadow=true;sc.add(c)}
+ const tCh=lienzo(x=>{x.fillStyle='#000';x.fillRect(0,0,256,256);x.filter='blur(5px)';x.fillStyle='#fff';for(let i=0;i<16;i++){const a=R(6.28),d=R(58);x.beginPath();x.ellipse(128+Math.cos(a)*d,128+Math.sin(a)*d*.7,R(18,46),R(12,30),R(3),0,7);x.fill()}});for(let i=0;i<9;i++){const c=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshStandardMaterial({color:0x15130f,roughness:.03,metalness:.2,transparent:true,opacity:.5,alphaMap:tCh,depthWrite:false}));c.scale.set(R(1.2,2.4),R(1.2,2.8),1);c.rotation.x=-Math.PI/2;c.position.set(R(-1.6,1.6),.004+i*.0004,R(Z1+2,Z0-2));c.receiveShadow=true;sc.add(c)}
  // fondos del pasillo
  for(const z of[Z0+.05,Z1-.05]){const b=new T.Mesh(new T.PlaneGeometry(AN*2+.4,AL+.2),mp.clone());b.material.map=tp;b.position.set(0,AL/2,z);b.rotation.y=z>0?Math.PI:0;b.receiveShadow=true;sc.add(b);const d=new T.Mesh(new T.BoxGeometry(1.35,2.4,.08),mu);d.position.set(0,1.2,z+(z>0?-.06:.06));sc.add(d)}
  // la ciudad de noche, se ve cuando caen las paredes
@@ -107,13 +107,13 @@ async function mundo(){
  const pro=(o,x,z,ry,m,alto=0)=>props.push({o,p:V(x,o.userData.s.y/2+alto,z),ry,m});
  pro(M.moto,1.72,-3.2,1.52,60);pro(M.moto,-1.74,-14.2,-1.62,60);pro(M.bombona,-2.05,3.6,0,14);pro(M.bombona,-2.02,3.2,1,14);pro(M.bombona,2.05,-9.2,0,14);pro(M.bombona,2.0,-19.6,0,14);
  for(const[x,z]of[[1.95,2.2],[-1.95,-6.6],[1.95,-12.6]]){pro(M.caja,x,z,.2,6);pro(M.caja,x-Math.sign(x)*.02,z+.03,-.15,6,M.caja.userData.s.y+.005);pro(M.caja,x,z-.55,.5,6)}
- const pm=new T.PMREMGenerator(ren),e2=new T.Scene();e2.add(panorama.clone());sc.environment=pm.fromScene(e2,0,.1,300).texture;sc.environmentIntensity=.35}
+ const pm=new T.PMREMGenerator(ren),e2=new T.Scene();e2.add(panorama.clone());sc.environment=pm.fromScene(e2,0,.1,300).texture;sc.environmentIntensity=.22}
 function ponProps(){for(const p of props)suelta(p.o.clone(),cajaS(p.o,.94),p.m,p.p,new T.Quaternion().setFromEuler(new T.Euler(0,p.ry,0)),V(),V(),{prop:true,quieto:true,ad:.35,choca(v){if(v>1.5)toca(p.m>20?'golpe':p.m>10?'botella':'caja',{v:cl(v/8,.2,.9),r:p.m>10?.55:R(.8,1)})}})}
 function luces(dt){// titileo: cada bombillo tiene su carácter
  for(const b of bom){if(!b.vivo){b.i=0;continue}b.t-=dt;if(b.t<0){b.on=!b.on;b.t=b.on?R(.02,.13)*(R()<.25?5:1):R(.8,5)*(1.3-b.mala);if(b.on&&Math.abs(b.z-J.p.z)<7&&R()<.6)toca('chispas',{v:.35*b.mala,at:R(0,2),d:.35,x:(b.x-J.p.x)/3})}const ob=b.on?R(0,.25):1-.12*R()*b.mala;b.i+=(ob*(1-.75*E.apa)-b.i)*Math.min(1,dt*38);const v=.12+b.i*1.5;b.m.color.setRGB(v*1.5,v*1.12,v*.62);b.ha.material.opacity=b.i*.85;b.bal+=dt*1.6;b.am=(b.am||.03)*Math.exp(-dt*.25);b.g.rotation.z=Math.sin(b.bal)*Math.max(.02,b.am);b.g.rotation.x=Math.cos(b.bal*.83)*Math.max(.015,b.am)}
- const L=bom.filter(b=>b.vivo).sort((a,b)=>Math.abs(a.z-(J.p.z*.45+E.root.position.z*.55))-Math.abs(b.z-(J.p.z*.45+E.root.position.z*.55)));pl.forEach((l,i)=>{const b=L[i];if(b){l.position.set(b.x+Math.sin(b.g.rotation.z)*.5,b.y,b.z);l.intensity=b.i*9.5}else l.intensity=0});
- const ro=paneles.filter(p=>p.roto).length/paneles.length;E.ro=ro;luna.intensity+=(ro*2.6-luna.intensity)*Math.min(1,dt);hemi.intensity=.34+ro*.7;sc.fog.density=.052-.028*Math.min(1,ro*1.6);
- lin.position.copy(cam.position).add(_a.set(.16,-.18,0).applyQuaternion(cam.quaternion));lin.target.position.copy(cam.position).add(_a.set(0,-.02,-4).applyQuaternion(cam.quaternion));lin.intensity=95*(1-.5*E.apa*(R()<.3?1:.4));
+ const L=bom.filter(b=>b.vivo).sort((a,b)=>Math.abs(a.z-(J.p.z*.45+E.root.position.z*.55))-Math.abs(b.z-(J.p.z*.45+E.root.position.z*.55)));pl.forEach((l,i)=>{const b=L[i];if(b){l.position.set(b.x+Math.sin(b.g.rotation.z)*.5,b.y,b.z);l.intensity=b.i*4.6}else l.intensity=0});
+ const ro=paneles.filter(p=>p.roto).length/paneles.length;E.ro=ro;luna.intensity+=(ro*2.6-luna.intensity)*Math.min(1,dt);hemi.intensity=.2+ro*.75;sc.fog.density=.052-.028*Math.min(1,ro*1.6);
+ lin.position.copy(cam.position).add(_a.set(.12,.1,.7).applyQuaternion(cam.quaternion));lin.target.position.copy(cam.position).add(_a.set(0,-.02,-4).applyQuaternion(cam.quaternion));lin.intensity=6.2*(1-.45*E.apa*(R()<.3?1:.4));
  brasa.position.copy(E.root.position).add(_a.set(0,1.7,0));_b.set(Math.sin(E.root.rotation.y),0,Math.cos(E.root.rotation.y));brasa.position.addScaledVector(_b,.75);brasa.intensity=E.br*3.2;
  for(const t of M.tubos){if(t.cae==1){t.v-=9.8*dt;t.t.position.y+=t.v*dt;t.t.rotation.z+=t.g*dt;t.t.rotation.x+=t.g*.12*dt;if(t.t.position.y<.06){t.t.position.y=.06;t.t.rotation.x=Math.PI/2;t.cae=2}}}}
 
@@ -147,10 +147,10 @@ float bo=uBo*smoothstep(1.986,1.996,vB.y)*smoothstep(2.018,2.008,vB.y)*smoothste
 float ve=smoothstep(.105,.05,distance(vB,vec3(.118,2.205,.13)))*smoothstep(.12,.3,bas.r-bas.g+.1);totalEmissiveRadiance+=vec3(1.,.03,.02)*ve*uVe*1.6;}`)};
  const p=E.mesh.geometry.attributes.position,si=E.mesh.geometry.attributes.skinIndex,sw=E.mesh.geometry.attributes.skinWeight,sk=E.mesh.skeleton;E.vh={};for(let i=0;i<p.count;i++){let b=0,w=0;for(let k=0;k<4;k++){const x=sw.getComponent(i,k);if(x>w){w=x;b=si.getComponent(i,k)}}(E.vh[sk.bones[b].name]??=[]).push(i)}
  E.inv={};sk.bones.forEach((b,i)=>E.inv[b.name]=sk.boneInverses[i]);E.res=defs.map(d=>({n:d[0],f:d[1],r:d[2],ii:d[3],k:d[4],c:d[5],mx:d[6],b:hueso[d[0]],e:hueso[d[1]],th:V(),w:V()}));E.rp=Object.fromEntries(E.res.map(r=>[r.n,r]));
- M.boina=norma(await glb('boina.glb'),.47,'x');M.boina.traverse(m=>{if(m.isMesh){m.material.metalness=0;m.material.metalnessMap=null;m.material.roughness=1}});
+ M.boina=norma(await glb('boina.glb'),.5,'x');M.boina.traverse(m=>{if(m.isMesh){m.material.metalness=0;m.material.metalnessMap=null;m.material.roughness=1}});
  E.verL=VER.clone().applyMatrix4(E.inv.Head);E.bocL=BOC.clone().applyMatrix4(E.inv.Head);
  M.ver=new T.Sprite(new T.SpriteMaterial({map:lienzo(x=>{const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(255,70,40,.75)');g.addColorStop(.35,'rgba(255,30,20,.25)');g.addColorStop(1,'rgba(255,0,0,0)');x.fillStyle=g;x.fillRect(0,0,256,256)}),blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}));M.ver.scale.setScalar(.42);M.ver.position.copy(E.verL).add(V(.02,.02,.05));hueso.Head.add(M.ver)}
-const BOI=[V(.0,2.262,.075),new T.Euler(.42,0,-.1)];
+const BOI=[V(.0,2.205,.12),new T.Euler(.72,0,-.12)];
 function cuelga(o,h,p,e){const m=new T.Matrix4().compose(p,new T.Quaternion().setFromEuler(e),V(1,1,1)).premultiply(E.inv[h]);m.decompose(o.position,o.quaternion,o.scale);hueso[h].add(o)}
 function pon(n,{fade=.25,from=0,sp=1,loop=true}={}){const a=E.ac[n];if(E.cur===a&&loop)return;a.reset();a.setLoop(loop?T.LoopRepeat:T.LoopOnce,1/0);a.clampWhenFinished=true;a.time=from;a.setEffectiveTimeScale(sp);a.setEffectiveWeight(1);a.play();if(E.cur&&E.cur!==a)E.cur.crossFadeTo(a,fade,false);E.cur=a}
 const dist=()=>Math.hypot(E.root.position.x-J.p.x,E.root.position.z-J.p.z);
@@ -172,9 +172,9 @@ async function manos(){
  const pf=[[0,0],[.033,0],[.036,.012],[.036,.125],[.03,.15],[.014,.178],[.0135,.225],[.016,.23],[.016,.242],[0,.242]].map(p=>new T.Vector2(...p)),bg=new T.LatheGeometry(pf,20);bg.translate(0,-.12,0);M.botella=new T.Group();M.botella.add(new T.Mesh(bg,new T.MeshStandardMaterial({color:0x2f5a24,roughness:.08,metalness:.1,transparent:true,opacity:.86})));const et=new T.Mesh(new T.CylinderGeometry(.0365,.0365,.055,20,1,true),new T.MeshStandardMaterial({color:0xd8c48a,roughness:.9}));et.position.y=-.05;M.botella.add(et);
  sombra(M.piedra);sombra(M.botella);
  const b=norma(await glb('brazo.glb'),.46,'x');const X=V(-.3,.42,-.86).normalize(),Z=V(-.62,.66,.42);Z.addScaledVector(X,-Z.dot(X)).normalize();const Y=V().crossVectors(X,Z),m=new T.Matrix4().makeBasis(X,Y,Z),g=new T.Group();g.matrixAutoUpdate=false;g.matrix.copy(m);g.add(b);vm.add(g);J.gm=g;
- const br=new T.Mesh(new T.CylinderGeometry(.052,.043,.36,20),new T.MeshStandardMaterial({color:0xb06a3c,roughness:.75}));br.rotation.z=Math.PI/2;br.position.set(-.36,-.055,0);g.add(br);const mg=new T.Mesh(new T.CylinderGeometry(.075,.068,.2,20,1,true),new T.MeshStandardMaterial({color:0x6d7278,roughness:1,side:2}));mg.rotation.z=Math.PI/2;mg.position.set(-.5,-.055,0);g.add(mg);
- J.hand=new T.Group();J.hand.position.set(.135,.052,.062);J.hand.userData.mg=1;g.add(J.hand);J.ob={};for(const k of['mango','piedra','botella']){const o=M[k].clone();o.traverse(q=>q.castShadow=false);o.rotation.set(.3,.2,k=='botella'?.35:1.2);if(k=='botella')o.position.set(.0,.04,0);J.hand.add(o);J.ob[k]=o}
- b.traverse(o=>{if(o.isMesh){o.castShadow=false;o.material.metalness=0;o.material.metalnessMap=null;o.material.color.set(0xe6c0a2)}});
+ const br=new T.Mesh(new T.CylinderGeometry(.052,.043,.36,20),new T.MeshStandardMaterial({color:0x5c341c,roughness:.8}));br.rotation.z=Math.PI/2;br.position.set(-.36,-.055,0);g.add(br);const mg=new T.Mesh(new T.CylinderGeometry(.075,.068,.2,20,1,true),new T.MeshStandardMaterial({color:0x35383c,roughness:1,side:2}));mg.rotation.z=Math.PI/2;mg.position.set(-.5,-.055,0);g.add(mg);
+ J.hand=new T.Group();J.hand.position.set(.135,.052,.062);J.hand.userData.mg=1;g.add(J.hand);J.ob={};for(const k of['mango','piedra','botella']){const o=M[k].clone();o.traverse(q=>{q.castShadow=false;if(q.isMesh){q.material=q.material.clone();q.material.color.multiplyScalar(.5)}});o.rotation.set(.3,.2,k=='botella'?.35:1.2);if(k=='botella')o.position.set(.0,.04,0);J.hand.add(o);J.ob[k]=o}
+ b.traverse(o=>{if(o.isMesh){o.castShadow=false;o.material.metalness=0;o.material.metalnessMap=null;o.material.color.set(0x7d6250)}});
  const b2=g.clone(),e=new T.Group();e.add(b2);J.iz=e;e.scale.x=-1;b2.children.forEach(c=>{if(c.userData.mg)c.visible=false});b2.matrixAutoUpdate=false;b2.matrix.copy(m);e.visible=false;cam.add(e);
  const p=norma(await glb('pierna.glb'),.85);p.traverse(o=>{if(o.isMesh)o.castShadow=false});const q=new T.Group();q.add(p);q.rotation.set(-1.28,0,0);lv.add(q);lv.visible=false}
 function elige(k){if(k!='mango'&&!(J.n[k]>0))return;J.arma=k;pintaArmas()}
