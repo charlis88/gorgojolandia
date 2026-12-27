@@ -261,7 +261,8 @@ function cabeza(dt){E.lk=(E.lk||0)+((LK[E.st]||0)-(E.lk||0))*Math.min(1,dt*4);if
  // vaivén torpe de la cabeza
  if(E.habla>0){hueso.Head.rotateX(Math.sin(ahora*13)*.035+Math.sin(ahora*7.3)*.05);hueso.neck.rotateZ(Math.sin(ahora*3.1)*.05)}
  const z=/cura|abra/.test(E.st)?0:Math.sin(ahora*1.1)*.13;hueso.Head.rotateZ(z)}
-function cuerpo(dt){const pz=E.root.position.clone();E.mix.update(dt);const p=E.root.position;p.x+=E.em.x*dt*3;p.z+=E.em.z*dt*3;E.em.multiplyScalar(Math.exp(-4.5*dt));p.x=cl(p.x,-3.3,3.3);if(E.pa&&dt>0)E.vel.lerp(_b.subVectors(p,E.pa).divideScalar(dt),.3);E.pa=p.clone();
+function cuerpo(dt){// el mezclador no reescribe huesos quietos: se vuelve a la pose limpia antes de sumar golpes y miradas
+ E.lim??=Object.values(hueso).map(b=>({b,q:b.quaternion.clone(),p:b.position.clone()}));for(const l of E.lim){l.b.quaternion.copy(l.q);l.b.position.copy(l.p)}E.mix.update(dt);for(const l of E.lim){l.q.copy(l.b.quaternion);l.p.copy(l.b.position)}const p=E.root.position;p.x+=E.em.x*dt*3;p.z+=E.em.z*dt*3;E.em.multiplyScalar(Math.exp(-4.5*dt));p.x=cl(p.x,-3.3,3.3);if(E.pa&&dt>0)E.vel.lerp(_b.subVectors(p,E.pa).divideScalar(dt),.3);E.pa=p.clone();
  // los clips se desplazan: se ancla la cadera al sitio
  const h=hueso.Hips,li=/camina|busca|cae|sube|abraza/.test(E.st)||J.jug===false;h.position.x*=li?1:.25;h.position.z*=li?1:.25;const f=sm(0,.6,E.fall)*sm(1.05,.8,E.fall*.99);h.position.y-=.09*f;h.position.x+=(E.pn=='L'?.05:-.05)*f;
  E.root.updateMatrixWorld(true);E.wb+=((E.caja&&E.st!='cura'?1:0)-E.wb)*Math.min(1,dt*7);
