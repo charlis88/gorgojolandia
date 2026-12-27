@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Gorgojolandia</title><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;700&display=swap">
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}html,body{margin:0;height:100%;overflow:hidden;background:#15110d;color:#fff6e6;font:500 16px/1.4 Barlow,sans-serif;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#bugs{pointer-events:none}
+#vin{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(10,5,0,.5))}#rojo{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(95,70,10,.75))}
+#hud{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top));display:flex;gap:14px;align-items:center;pointer-events:none;opacity:0;transition:opacity .6s}
+#hud b{font-weight:700;font-size:14px;text-shadow:0 1px 3px #000}#barra{flex:0 1 150px;height:8px;border-radius:4px;background:rgba(0,0,0,.45);overflow:hidden}#barra i{display:block;height:100%;width:0;background:#c9291f}
+#call{position:fixed;left:50%;top:calc(46px + env(safe-area-inset-top));transform:translateX(-50%);padding:7px 14px;border-radius:9px;background:rgba(120,12,8,.85);font-weight:700;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}#call i{display:block;height:4px;margin-top:5px;background:#ffd23c;width:0;border-radius:2px}
+#msg{position:fixed;left:16px;right:16px;bottom:calc(140px + env(safe-area-inset-bottom));text-align:center;font-weight:700;font-size:16px;text-shadow:0 1px 4px #000,0 0 12px #000;opacity:0;transition:opacity .35s;pointer-events:none}
+.bt{position:fixed;width:74px;height:74px;border-radius:50%;border:2px solid rgba(255,246,230,.55);background:rgba(20,12,6,.45);color:#fff6e6;font:700 14px Barlow,sans-serif;opacity:0;transition:opacity .4s}.bt:active{background:#e59a14}
+#pat{right:18px;bottom:calc(24px + env(safe-area-inset-bottom))}#emp{right:102px;bottom:calc(24px + env(safe-area-inset-bottom))}
+#joy{position:fixed;left:20px;bottom:calc(22px + env(safe-area-inset-bottom));width:104px;height:104px;border-radius:50%;border:2px solid rgba(255,246,230,.35);background:rgba(20,12,6,.3);opacity:0;transition:opacity .4s}#joy i{position:absolute;left:29px;top:29px;width:42px;height:42px;border-radius:50%;background:rgba(255,246,230,.6)}
+.on #hud,.on .bt,.on #joy{opacity:1}
+#ini,#fin{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:24px 22px calc(34px + env(safe-area-inset-bottom));background:linear-gradient(rgba(15,8,2,.15) 30%,rgba(15,8,2,.86));transition:opacity .8s}#fin{opacity:0;pointer-events:none;background:linear-gradient(transparent 45%,rgba(15,8,2,.85))}
+h1{font:400 clamp(46px,14vw,104px)/1 Anton,Impact,sans-serif;margin:0;color:#fff6e6;text-shadow:0 4px 24px rgba(0,0,0,.6)}h2{font:400 clamp(32px,9vw,60px)/1.05 Anton,Impact,sans-serif;margin:0}p{margin:10px 0 18px;max-width:460px;font-size:17px;text-shadow:0 1px 4px #000}
+.go{border:0;border-radius:12px;background:#f0a017;color:#241300;font:700 20px Barlow,sans-serif;padding:15px 38px;min-width:210px}.go:disabled{background:#6b5637;color:#d8c8ae}
+#boi{position:fixed;left:50%;top:0;width:max(118vw,75vh);max-width:none;transform:translate(-50%,-115%);pointer-events:none;transition:transform 1s cubic-bezier(.5,0,.6,1)}#boi.cae{transform:translate(-50%,-48%)}</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script></head><body>
+<canvas id="c"></canvas><div id="rojo"></div><canvas id="bugs"></canvas><div id="vin"></div><img id="boi" src="boina.webp" alt="">
+<div id="hud"><b>Gorgovirus</b><div id="barra"><i></i></div></div><div id="call">Está llamando a los colectivos<i></i></div><div id="msg"></div>
+<div id="joy"><i></i></div><button class="bt" id="emp">Empujar</button><button class="bt" id="pat">Patada</button>
+<div id="ini"><h1>Gorgojolandia</h1><p>Toca donde quieras pegarle el mangazo. Túmbale la boina para curarla.</p><button class="go" id="go" disabled>Cargando…</button></div>
+<div id="fin"><h2 id="ft"></h2><p id="fp"></p><button class="go" id="otra">Jugar otra vez</button></div>
+<script type="module" src="juego.js"></script></body></html>
